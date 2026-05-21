@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Members Only</title>
+</head>
+<body>
+    <div id="main">
+        <div class="header">
+            WELCOME!
+        </div>
+        <div class="logout">
+            <a href="/log-out">LOGOUT</a>
+        </div>
+        <div class="content">
+            <% if (locals.messages && messages.length>0){ %>
+                <% console.log(locals.messages, messages.legth)%>
+                <% messages.forEach((message)=>{ %>
+                    <div class="message-box">
+
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="messages-empty">No messages to show</div>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

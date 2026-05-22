@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign up</title>
+</head>
+<body>
+    
+    <form action="/sign-up" method="post">
+        <div id="form-header">
+            <h1>Sign Up to send messages</h1>
+        </div>
+        <div id="form-body">
+            <label for="fullname" autofocus>Full Name:</label>
+            <input type="text" name="fullname" id="fullname" placeholder="Jane Doe">
+            <label for="username">Username(Email ID)</label>
+            <input name="username" id="username" placeholder="JaneDoe@somemail.com">
+
+            <label for="password">create password</label>
+            <input name="password" id="password">
+            <label for="confirm-password">confirm password</label>
+            <input name="confirmPassword" id="confirm-password">
+            
+            <label for="memcode">Secret Code</label>
+            <input type="number" name="memcode" id="memcode" placeholder="123456">
+            
+        </div>
+        <div id="form-footer">
+            <button type="submit">Sign Up</button>
+            <div>CTRL + Enter to submit</div>
+        </div>
+    </form>
+</body>
+</html>

@@ -1,1 +1,43 @@
 const pool = require('./pool')
+
+async function findUserByUsername(username) {
+    const result = await pool.query(
+        `SELECT id, username, full_name, password, membership
+         FROM users
+         WHERE username = $1`,
+        [username]
+    )
+
+    return result.rows[0] || null
+}
+
+async function createUser({ username, fullName, hashedPassword, membership }) {
+    const result = await pool.query(
+        `INSERT INTO users (username, full_name, password, membership)
+         VALUES ($1, $2, $3, $4)
+         RETURNING id, username, full_name, membership`,
+        [username, fullName, hashedPassword, membership]
+
+        // The RETURNING clause in PostgreSQL tells the database to instantly send back data from the row you just inserted.
+        // Normally, an INSERT statement only returns a success message (like INSERT 0 1)
+    )
+
+    return result.rows[0]
+}
+
+async function findUserById(id) {
+    const result = await pool.query(
+        `SELECT id, username, full_name, membership
+         FROM users
+         WHERE id = $1`,
+        [id]
+    )
+
+    return result.rows[0] || null
+}
+
+module.exports = {
+    findUserByUsername,
+    createUser,
+    findUserById
+}

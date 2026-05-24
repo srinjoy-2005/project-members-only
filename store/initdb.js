@@ -6,7 +6,7 @@ const setupQueries = `
       username VARCHAR(50) UNIQUE NOT NULL,
       full_name VARCHAR(100),
       password VARCHAR(255) NOT NULL,
-      membership VARCHAR(50) DEFAULT 'free'
+      membership INTEGER DEFAULT 0
   );
 
   CREATE TABLE IF NOT EXISTS messages (

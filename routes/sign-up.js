@@ -13,7 +13,7 @@ async function generateHash(password,salt=10) {
 }
 
 router.get('/',(req,res)=>{
-    res.render('sign-up',{errors:null})
+    res.render('sign-up',{errors:null}) //define errors as null for first time 
 })
 
 router.post('/',async (req,res)=>{
@@ -22,7 +22,7 @@ router.post('/',async (req,res)=>{
         console.log(body);
 
         //Validation
-
+        //validation in helpers/validation
         const {isValid,dbData,errors}=validateSignup(body);
 
         if (!isValid) {

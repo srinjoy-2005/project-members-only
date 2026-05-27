@@ -4,26 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sign up</title>
+    <link rel="stylesheet" href="/css/sign-up.css">
 </head>
 <body>
-    
-    <form action="/sign-up" method="post">
+    <% const serverErrors = Array.isArray(errors) ? errors : (errors ? [errors] : []); %>
+    <form action="/sign-up" method="post" id="signup-form" novalidate>
         <div id="form-header">
             <h1>Sign Up to send messages</h1>
         </div>
-        <div id="validation-errors">
-            <%= errors %>
+        <div id="validation-errors" class="<%= serverErrors.length ? 'is-visible' : '' %>" aria-live="polite">
+            <% if (serverErrors.length) { %>
+                <ul>
+                    <% serverErrors.forEach((error) => { %>
+                        <li><%= error %></li>
+                    <% }) %>
+                </ul>
+            <% } %>
         </div>
         <div id="form-body">
-            <label for="fullname" autofocus>Full Name:</label>
-            <input type="text" name="fullname" id="fullname" placeholder="Jane Doe">
+            <label for="fullname">Full Name:</label>
+            <input type="text" name="fullname" id="fullname" placeholder="Jane Doe" required autofocus>
             <label for="username">Username</label>
-            <input name="username" id="username" placeholder="username">
+            <input name="username" id="username" placeholder="username" required>
 
             <label for="password">create password</label>
-            <input name="password" id="password">
+            <input type="password" name="password" id="password" minlength="6" required>
             <label for="confirm-password">confirm password</label>
-            <input name="confirmPassword" id="confirm-password">
+            <input type="password" name="confirmPassword" id="confirm-password" minlength="6" required>
             
             <label for="memcode">Secret Code</label>
             <input type="number" name="memcode" id="memcode" placeholder="123456">
@@ -31,8 +38,9 @@
         </div>
         <div id="form-footer">
             <button type="submit">Sign Up</button>
-            <div>CTRL + Enter to submit</div>
+            <div id="hotkey-hint">CTRL + Enter to submit</div>
         </div>
     </form>
+    <script src="/js/sign-up-validation.js" defer></script>
 </body>
 </html>

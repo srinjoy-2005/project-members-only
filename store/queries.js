@@ -36,8 +36,32 @@ async function findUserById(id) {
     return result.rows[0] || null
 }
 
+async function findMessagesByUsername(username) {
+    const result = await pool.query(
+        `SELECT username, message_text, created_at
+         FROM messages
+         WHERE username = $1
+         ORDER BY created_at DESC`,
+        [username]
+    );
+
+    return result.rows;
+}
+
+async function findAllMessages() {
+    const result = await pool.query(
+        `SELECT username, message_text, created_at
+         FROM messages
+         ORDER BY created_at DESC`
+    );
+
+    return result.rows;
+}
+
 module.exports = {
     findUserByUsername,
     createUser,
-    findUserById
+    findUserById,
+    findMessagesByUsername,
+    findAllMessages
 }

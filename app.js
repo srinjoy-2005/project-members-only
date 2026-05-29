@@ -11,7 +11,8 @@ PORT  = process.env.PORT || 6969
 //TODO
 // SIGN UP - done
 //FORM VSLIDATION and bcrypt - done
-// LOGIN
+// LOGIN -done
+// DIVIDE INDEX ROUTE INTO 3 PARTS - NO LOGIN, LOGIN, LOGIN WITH MEMBER
 //LOGGED IN USERS CAN CREATE MSGS
 
 const app = express();
@@ -44,12 +45,15 @@ initializePassport(passport);
 // app.use(passport.initialize());
 app.use(passport.session());
 
-app.get("/", (req, res) => {
+
+//todo: move to separate handler
+const db = require('./store/queries.js')
+app.get("/", async (req, res) => {
   if (req.user) console.log('logged in', req.user);
   else console.log('no user logged in');
   
-  
-  res.render("index")
+  const messages = await db.findAllMessages();
+  res.render("index",{messages:messages})
 });
 
 app.use('/sign-up', signUpRoute);

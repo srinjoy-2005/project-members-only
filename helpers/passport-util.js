@@ -27,12 +27,12 @@ function initialize(passport) {
 }
 
 passport.serializeUser((user, done) => {
-    done(null, user.id);
+    done(null, user.username);
 });
 
-passport.deserializeUser(async (id, done) => {
+passport.deserializeUser(async (username, done) => {
     try {
-        const user = await db.findUserById(id);
+        const user = await db.findUserByUsername(id);
         done(null, user);
     } catch (error) {   
         done(error);

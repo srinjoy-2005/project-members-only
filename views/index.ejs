@@ -20,11 +20,20 @@
             <a href="/log-out">LOGOUT</a>
         </div>
         <div class="content">
-            <% if (locals.messages && messages.length>0){ %>
-                <% console.log(locals.messages, messages.legth)%>
+            <% if (locals.messages){ %>
+                <!-- log -->
+                <% console.log(locals.messages, messages.length)%>
                 <% messages.forEach((message)=>{ %>
                     <div class="message-box">
-
+                        <div class="message-sender">
+                            <%= message.username %>
+                        </div>
+                        <div class="message-text">
+                            <%= message.message_text %>
+                        </div>
+                        <div class="message-timestamp">
+                            <%= message.created_at %>
+                        </div>
                     </div>
                 <% }) %>
             <% } else { %>

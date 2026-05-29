@@ -1,12 +1,9 @@
 const path = require("node:path");
 const express = require("express");
 const session = require("express-session");
-// const passport = require("passport");
-const { log } = require("node:console");
-// const LocalStrategy = require('passport-local').Strategy;
-const bcrypt=require('bcryptjs')
+const passport = require("passport");
 const signUpRoute=require('./routes/sign-up.js')
-const loginRoute  =require('./routes/login.js')
+const loginRoute  = require('./routes/login.js')
 
 
 PORT  = process.env.PORT || 6969
@@ -42,10 +39,13 @@ app.use(session({
 
 //globally load passport js
 //concerns separated!
-require('./helpers/passport-util.js')
+const initializePassport = require('./helpers/passport-util.js');
+initializePassport(passport);
+// app.use(passport.initialize());
+app.use(passport.session());
 
 app.get("/", (req, res) => {
-  if (req.user) console.log(req.user);
+  if (req.user) console.log('logged in', req.user);
   else console.log('no user logged in');
   
   
@@ -54,8 +54,17 @@ app.get("/", (req, res) => {
 
 app.use('/sign-up', signUpRoute);
 
-app.get('/log-out',()=>{
-    console.log('Logged Out');
+app.use('/log-in', loginRoute);
+
+app.get('/log-out',(req,res,next)=>{
+    req.logout((err)=>{
+        if (err) {
+            return next(err);
+        }
+
+        console.log('Logged Out');
+        res.redirect('/');
+    })
     
 })
 

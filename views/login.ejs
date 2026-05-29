@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log in</title>
+    <link rel="stylesheet" href="/css/sign-up.css">
+</head>
+<body>
+    <% const serverErrors = Array.isArray(errors) ? errors : (errors ? [errors] : []); %>
+    <form action="/log-in" method="post" id="login-form" novalidate>
+        <div id="form-header">
+            <h1>Log In to your account</h1>
+        </div>
+        <div id="validation-errors" class="<%= serverErrors.length ? 'is-visible' : '' %>" aria-live="polite">
+            <% if (serverErrors.length) { %>
+                <ul>
+                    <% serverErrors.forEach((error) => { %>
+                        <li><%= error %></li>
+                    <% }) %>
+                </ul>
+            <% } %>
+        </div>
+        <div id="form-body">
+            <label for="username">Username</label>
+            <input name="username" id="username" placeholder="username" required autofocus>
+
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" minlength="6" required>
+        </div>
+        <div id="form-footer">
+            <button type="submit">Log In</button>
+            <div id="hotkey-hint">CTRL + Enter to submit</div>
+        </div>
+    </form>
+    <script src="/js/login-validation.js" defer></script>
+</body>
+</html>

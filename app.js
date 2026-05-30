@@ -74,14 +74,28 @@ app.get('/log-out',(req,res,next)=>{
             return next(err);
         }
 
-        console.log('Logged Out');
+        // console.log('Logged Out');
         res.redirect('/');
     })
 })
 
 app.all('{*splat}',(req,res)=>{
-    res.status(404).send('Bad route')
+    res.status(404).render('error', {
+        status: 404,
+        message: 'Page not found'
+    });
 })
+
+//error handler for server/db errors
+app.use((err, req, res, next) => {
+    console.error(err);
+
+    res.status(500).render('error', {
+        status: 500,
+        message: 'Something went wrong'
+    });
+});
+
 app.listen(PORT,(err)=>{
     if (err){
         throw err;

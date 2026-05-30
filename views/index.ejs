@@ -4,35 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Members Only</title>
+    <link rel="stylesheet" href="/css/index.css">
 </head>
 <body>
     <div id="main">
-        <div class="header">
-            WELCOME!
-        </div>
-        <div class="login">
-            <a href="/log-in">Log IN</a>
-        </div>
-        <div class="signup">
-            <a href="/sign-up">Sign UP</a>
-        </div>
-        <div class="logout">
-            <a href="/log-out">LOGOUT</a>
-        </div>
-        <div class="content">
-            <div class="welcome">
-                <% if(user){ %>
-                    <%= user.username %>
-                <% }else{ %>
-                    Guest Account
-                <% } %>
+        <header class="topbar">
+            <div class="brand-block">
+                <div class="header">
+                    WELCOME!
+                </div>
             </div>
+            <nav class="top-actions" aria-label="Account actions">
+                <% if (user) { %>
+                    <span class="user-pill">
+                        <%= user.username %>
+                    </span>
+                    <a class="action-button action-button--ghost" href="/log-out">Log out</a>
+                <% } else { %>
+                    <a class="action-button" href="/log-in">Log in</a>
+                    <a class="action-button action-button--ghost" href="/sign-up">Sign up</a>
+                <% } %>
+            </nav>
+        </header>
+        <div class="content">
             <div class="create-message">
                 <% if (locals.user) { %>
-                    <form action="/messages" method="post">
-                        <textarea name="messageText" required placeholder="Write your message"></textarea>
-                        <button type="submit">Post Message</button>
-                    </form>
+                    <details class="composer">
+                        <summary class="composer-summary">Post a message</summary>
+                        <form action="/messages" method="post">
+                            <textarea name="messageText" required placeholder="Write your message"></textarea>
+                            <button type="submit">Post Message</button>
+                        </form>
+                    </details>
                 <% } else { %>
                     <p><a href="/log-in">Log in</a> to create messages.</p>
                 <% } %>
@@ -42,30 +45,36 @@
     
                 <% messages.forEach((message)=>{ %>
                     <div class="message-box">
-                        <div class="message-sender">
-                            <% if (isMember) { %>
-                                <%= message.full_name || message.username %>
-                            <% } else { %>
-                                <span class="anonymous-icon" aria-label="Anonymous sender">?</span>
-                                Anonymous
-                            <% } %>
+                        <div class="message-sender message-section">
+                            <span class="message-label">Sender</span>
+                            <span class="message-value">
+                                <% if (isMember) { %>
+                                    <%= message.full_name || message.username %>
+                                <% } else { %>
+                                    <span class="anonymous-icon" aria-label="Anonymous sender">?</span>
+                                    Anonymous
+                                <% } %>
+                            </span>
                         </div>
-                        <div class="message-text">
+                        <div class="message-text message-section">
                             <%= message.message_text %>
                         </div>
-                        <div class="message-timestamp">
-                            <% if (isMember) { %>
-                                <%= message.created_at.toLocaleString() %>
-                            <% } else { %>
-                                <span class="anonymous-icon" aria-label="Hidden timestamp">?</span>
-                                Hidden
-                            <% } %>
+                        <div class="message-timestamp message-section">
+                            <span class="message-label">Time</span>
+                            <span class="message-value">
+                                <% if (isMember) { %>
+                                    <%= message.created_at.toLocaleString() %>
+                                <% } else { %>
+                                    <span class="anonymous-icon" aria-label="Hidden timestamp">?</span>
+                                    Hidden
+                                <% } %>
+                            </span>
                         </div>
                         <% if (isAdmin) { %>
-                            <form action="/messages/delete" method="post">
+                            <form class="message-delete" action="/messages/delete" method="post">
                                 <input type="hidden" name="username" value="<%= message.username %>">
                                 <input type="hidden" name="createdAt" value="<%= message.created_at_key %>">
-                                <button type="submit">Delete</button>
+                                <button type="submit">Delete message</button>
                             </form>
                         <% } %>
                     </div>

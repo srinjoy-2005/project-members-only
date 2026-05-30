@@ -19,7 +19,7 @@ router.get('/',(req,res)=>{
 router.post('/',async (req,res)=>{
     try{
         const body = req.body;
-        console.log(body);
+        // console.log(body);
 
         //Validation
         //validation in helpers/validation
@@ -59,6 +59,7 @@ router.post('/',async (req,res)=>{
         }
 
         console.log(error);
+        
         res.status(500).send("Internal Server Error");
     }
 })

@@ -1,3 +1,5 @@
+// backend validation of sign up
+
 const SECRET_CODE = 123456;
 
 function validateSignupData(data) {

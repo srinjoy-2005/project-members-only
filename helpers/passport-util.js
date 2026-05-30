@@ -32,7 +32,7 @@ passport.serializeUser((user, done) => {
 
 passport.deserializeUser(async (username, done) => {
     try {
-        const user = await db.findUserByUsername(id);
+        const user = await db.findUserByUsername(username);
         done(null, user);
     } catch (error) {   
         done(error);

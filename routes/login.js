@@ -14,6 +14,7 @@ router.post('/', (req, res, next) => {
         }
 
         //server side validations
+        //in case client side is bypassed
         if (!user) {
             const message = info && info.message ? info.message : 'Login failed.';
             return res.status(401).render('login', {
@@ -25,7 +26,7 @@ router.post('/', (req, res, next) => {
             if (loginErr) {
                 return next(loginErr);
             }
-            console.log('received',user);
+            // console.log('received',user);
             
             return res.redirect('/');
         });

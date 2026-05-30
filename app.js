@@ -2,8 +2,11 @@ const path = require("node:path");
 const express = require("express");
 const session = require("express-session");
 const passport = require("passport");
+
+const indexRoute = require('./routes/index.js')
 const signUpRoute=require('./routes/sign-up.js')
 const loginRoute  = require('./routes/login.js')
+const messagesRoute = require('./routes/messages.js')
 
 
 PORT  = process.env.PORT || 6969
@@ -46,19 +49,24 @@ initializePassport(passport);
 app.use(passport.session());
 
 
-//todo: move to separate handler
-const db = require('./store/queries.js')
-app.get("/", async (req, res) => {
-  if (req.user) console.log('logged in', req.user);
-  else console.log('no user logged in');
+// //todo: move to separate handler
+// const db = require('./store/queries.js')
+// app.get("/", async (req, res) => {
+//   if (req.user) console.log('logged in', req.user);
+//   else console.log('no user logged in');
   
-  const messages = await db.findAllMessages();
-  res.render("index",{messages:messages})
-});
+//   const messages = await     db.findAllMessages();
+//   res.render("index",{messages:messages})
+// });
+
+
+app.use('/', indexRoute);
 
 app.use('/sign-up', signUpRoute);
 
 app.use('/log-in', loginRoute);
+
+app.use('/messages', messagesRoute);
 
 app.get('/log-out',(req,res,next)=>{
     req.logout((err)=>{
@@ -69,7 +77,6 @@ app.get('/log-out',(req,res,next)=>{
         console.log('Logged Out');
         res.redirect('/');
     })
-    
 })
 
 app.all('{*splat}',(req,res)=>{

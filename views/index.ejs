@@ -10,7 +10,7 @@
         <div class="header">
             WELCOME!
         </div>
-        <div class="logoin">
+        <div class="login">
             <a href="/log-in">Log IN</a>
         </div>
         <div class="signup">
@@ -20,20 +20,54 @@
             <a href="/log-out">LOGOUT</a>
         </div>
         <div class="content">
-            <% if (locals.messages){ %>
-                <!-- log -->
-                <% console.log(locals.messages, messages.length)%>
+            <div class="welcome">
+                <% if(user){ %>
+                    <%= user.username %>
+                <% }else{ %>
+                    Guest Account
+                <% } %>
+            </div>
+            <div class="create-message">
+                <% if (locals.user) { %>
+                    <form action="/messages" method="post">
+                        <textarea name="messageText" required placeholder="Write your message"></textarea>
+                        <button type="submit">Post Message</button>
+                    </form>
+                <% } else { %>
+                    <p><a href="/log-in">Log in</a> to create messages.</p>
+                <% } %>
+            </div>
+            
+            <% if (locals.messages && messages.length>0){ %>
+    
                 <% messages.forEach((message)=>{ %>
                     <div class="message-box">
                         <div class="message-sender">
-                            <%= message.username %>
+                            <% if (isMember) { %>
+                                <%= message.full_name || message.username %>
+                            <% } else { %>
+                                <span class="anonymous-icon" aria-label="Anonymous sender">?</span>
+                                Anonymous
+                            <% } %>
                         </div>
                         <div class="message-text">
                             <%= message.message_text %>
                         </div>
                         <div class="message-timestamp">
-                            <%= message.created_at %>
+                            <% if (isMember) { %>
+                                <%= message.created_at.toLocaleString() %>
+                            <% } else { %>
+                                <span class="anonymous-icon" aria-label="Hidden timestamp">?</span>
+                                Hidden
+                            <% } %>
                         </div>
+                        <% if (isAdmin) { %>
+                            <form action="/messages/delete" method="post">
+                                <input type="hidden" name="username" value="<%= message.username %>">
+                                <input type="hidden" name="createdAt" value="<%= message.created_at_key %>">
+                                <button type="submit">Delete</button>
+                            </form>
+                        <% } %>
                     </div>
                 <% }) %>
             <% } else { %>

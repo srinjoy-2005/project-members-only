@@ -1,6 +1,7 @@
 (function () {
     const form = document.getElementById("signup-form");
     const errorsBox = document.getElementById("validation-errors");
+    const backButton = document.querySelector('.back-button')
 
     if (!form || !errorsBox) {
         return;
@@ -64,4 +65,8 @@
             form.requestSubmit();
         }
     });
+
+    backButton.addEventListener('click', (e)=>{
+        window.location.href='/';
+    })
 })();

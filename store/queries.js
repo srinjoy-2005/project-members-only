@@ -50,12 +50,32 @@ async function findMessagesByUsername(username) {
 
 async function findAllMessages() {
     const result = await pool.query(
-        `SELECT username, message_text, created_at
+        `SELECT messages.username, users.full_name, messages.message_text, messages.created_at, messages.created_at::text AS created_at_key
          FROM messages
-         ORDER BY created_at DESC`
+         JOIN users ON users.username = messages.username
+         ORDER BY messages.created_at DESC`
     );
 
     return result.rows;
+}
+
+async function createMessage({ username, messageText }) {
+    const result = await pool.query(
+        `INSERT INTO messages (username, message_text)
+         VALUES ($1, $2)
+         RETURNING username, message_text, created_at`,
+        [username, messageText]
+    );
+
+    return result.rows[0];
+}
+
+async function deleteMessage({ username, createdAt }) {
+    await pool.query(
+        `DELETE FROM messages
+         WHERE username = $1 AND created_at = $2::timestamp`,
+        [username, createdAt]
+    );
 }
 
 module.exports = {
@@ -63,5 +83,7 @@ module.exports = {
     createUser,
     findUserById,
     findMessagesByUsername,
-    findAllMessages
+    findAllMessages,
+    createMessage,
+    deleteMessage
 }

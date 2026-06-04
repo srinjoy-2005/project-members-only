@@ -4,20 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Members Only</title>
+    <script>
+        (function () {
+            try {
+                var key = 'members-only-theme';
+                var saved = localStorage.getItem(key);
+                var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+                var theme = saved === 'dark' || saved === 'light' ? saved : (prefersDark ? 'dark' : 'light');
+                document.documentElement.dataset.theme = theme;
+            } catch (error) {
+                document.documentElement.dataset.theme = 'light';
+            }
+        })();
+    </script>
     <link rel="stylesheet" href="/css/index.css">
 </head>
 <body>
     <div id="main">
         <header class="topbar">
             <div class="brand-block">
+                <div class="eyebrow">Members Only</div>
                 <div class="header">
                     WELCOME!
                 </div>
             </div>
             <nav class="top-actions" aria-label="Account actions">
+                <button type="button" class="action-button theme-toggle" data-theme-toggle aria-pressed="false" aria-label="Toggle dark mode">
+                    <span class="theme-toggle-icon theme-toggle-icon--sun" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation" focusable="false">
+                            <circle cx="12" cy="12" r="4.5"></circle>
+                            <path d="M12 2.8v2.2M12 19v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.8 12h2.2M19 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"></path>
+                        </svg>
+                    </span>
+                    <span class="theme-toggle-icon theme-toggle-icon--moon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" role="presentation" focusable="false">
+                            <path d="M15.7 2.8A8.9 8.9 0 1 0 21.2 18a7.2 7.2 0 1 1-5.5-15.2Z"></path>
+                        </svg>
+                    </span>
+                </button>
                 <% if (user) { %>
                     <span class="user-pill">
-                        <%= user.username %>
+                        <span class="user-avatar" data-user-avatar data-avatar-seed="<%= user.username %>" aria-hidden="true"></span>
+                        <span class="user-name"><%= user.username %></span>
                     </span>
                     <a class="action-button action-button--ghost" href="/log-out">Log out</a>
                 <% } else { %>
@@ -84,5 +112,6 @@
             <% } %>
         </div>
     </div>
+    <script src="/js/index-ui.js" defer></script>
 </body>
 </html>

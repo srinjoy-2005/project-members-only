@@ -27,7 +27,7 @@ router.post('/', (req, res, next) => {
                 return next(loginErr);
             }
             // console.log('received',user);
-            
+
             return res.redirect('/');
         });
     })(req, res, next);
